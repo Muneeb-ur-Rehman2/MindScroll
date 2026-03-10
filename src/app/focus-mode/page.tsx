@@ -5,14 +5,14 @@ import BottomNav from '@/components/common/BottomNav';
 import PostCard from '@/components/feed/PostCard';
 import { samplePosts } from '@/data/sampleData';
 import { FiZap, FiActivity } from 'react-icons/fi';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 export default function FocusModePage() {
   const [focusModeActive, setFocusModeActive] = useState(true);
   const [sessionTime, setSessionTime] = useState(0);
 
   // Simulate time passing
-  React.useEffect(() => {
+  useEffect(() => {
     if (!focusModeActive) return;
     const interval = setInterval(() => {
       setSessionTime((prev) => prev + 1);
